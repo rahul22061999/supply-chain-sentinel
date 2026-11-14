@@ -1,2 +1,8 @@
 ipykernel
 dotenv
+pytest
+pydbzengine
+pyspark
+fastapi
+uvicorn
+pydantic-settings

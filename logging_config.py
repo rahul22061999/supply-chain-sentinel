@@ -2,13 +2,14 @@ import logging
 from logging.handlers import QueueHandler, QueueListener, RotatingFileHandler
 from queue import Queue
 
+from backend.config.settings import settings
+
 
 def setup_logging():
     log_queue = Queue()
 
-
     file_handler = RotatingFileHandler(
-        "app.log", 
+        settings.log_dir / "app.log",
         backupCount=2
     )
 
@@ -36,6 +37,5 @@ def setup_logging():
     )
 
     listener.start()
-    
-    return listener
 
+    return listener
