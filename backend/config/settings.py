@@ -1,17 +1,10 @@
 """centralized settings for backend"""
 
-import logging
 import os
-from enum import IntEnum
 from functools import lru_cache
-from typing import Annotated, Literal, Any
-
-import sys
-
 from pathlib import Path
 from pydantic import Field
 from pydantic_settings import SettingsConfigDict, BaseSettings
-
 
 
 # Core backend config
@@ -36,7 +29,7 @@ class Settings(BaseSettings):
 
     @property
     def log_dir(self) -> Path:
-        return self.root_path  / "logs"
+        return self.root_path / "logs"
 
     @property
     def state_dir(self) -> Path:
@@ -49,51 +42,34 @@ class Settings(BaseSettings):
     @property
     def debezium_properties(self):
         return {
-        "name": "sqlite-connector",
-        "connector.class": "io.debezium.connector.sqlite.SQLiteSourceConnector",
-        "topic.prefix": "sqlite",
-        "database.file.path": str(self.db_path),
-        "table.include.list": "orders,customers",
-        "snapshot.mode": "initial",
-        "offset.storage": "org.apache.kafka.connect.storage.FileOffsetBackingStore",
-        "offset.storage.file.filename": str(self.state_dir / "warehouse.offsets"),
-        "offset.flush.interval.ms": "1000",
-    }
+            "name": "sqlite-connector",
+            "connector.class": "io.debezium.connector.sqlite.SQLiteSourceConnector",
+            "topic.prefix": "sqlite",
+            "database.file.path": str(self.db_path),
+            "table.include.list": "orders,customers",
+            "snapshot.mode": "initial",
+            "offset.storage": "org.apache.kafka.connect.storage.FileOffsetBackingStore",
+            "offset.storage.file.filename": str(self.state_dir / "warehouse.offsets"),
+            "offset.flush.interval.ms": "1000",
+        }
 
     def assert_required_startup_variables(self) -> None:
 
         missing: list[str] = []
 
-        def _require(vars_ : list[str]) -> None:
+        def _require(vars_: list[str]) -> None:
             for var in vars_:
                 var = os.getenv(var)
                 if not var or not str(var).strip():
                     missing.append(var)
 
         if missing:
-            raise RuntimeError(f"Missing required variables for startup: {".".join(sorted(set(missing)))}")
+            raise RuntimeError(f"Missing required variables for startup: {",".join(sorted(set(missing)))}")
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-    return Settings() #type: ignore[arg-typ]
+    return Settings()  # type: ignore[arg-typ]
+
 
 settings = get_settings()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

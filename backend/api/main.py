@@ -3,7 +3,7 @@
 from __future__ import annotations
 import asyncio
 import logging
-from contextlib import asynccontextmanager, suppress
+from contextlib import asynccontextmanager
 from typing import AsyncGenerator, Any
 
 from fastapi import FastAPI
@@ -30,6 +30,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[Any, Any]:
     engine = create_engine(queue, loop)
     engine_task = asyncio.create_task(asyncio.to_thread(engine.run))
 
+    # publish to consumer
+    consumer_task = asyncio.create_task(consume(queue))
+
+
     app.state.cdc_queue = queue
 
     asyncio.create_task(consume(app.state.cdc_queue))
@@ -47,10 +51,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[Any, Any]:
         await engine_task
         logger.info("5. Engine task finished")
 
+        consumer_task.cancel()
+
         logger.info("6. Closing database pool")
         close_pool()
         logger.info("7. Database pool closed")
-
 
 app = FastAPI(lifespan=lifespan)
 

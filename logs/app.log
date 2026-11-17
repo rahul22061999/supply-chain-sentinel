@@ -152,3 +152,83 @@ AttributeError: 'io.debezium.embedded.EmbeddedEngineChangeEvent' object has no a
 2026-11-14 13:36:39,183 | INFO | db_pool | Database connection pool initialized connection number 3
 2026-11-14 13:36:39,690 | INFO | pydbzengine.jvm | JVM started.
 2026-11-14 13:36:39,690 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-14 15:54:30,914 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-14 15:54:30,914 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-14 15:54:30,914 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-14 15:54:30,914 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-14 15:54:31,492 | INFO | pydbzengine.jvm | JVM started.
+2026-11-14 15:54:31,492 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-14 15:56:31,787 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-14 15:56:31,787 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-14 15:56:31,788 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-14 15:56:31,788 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-14 15:56:32,192 | INFO | pydbzengine.jvm | JVM started.
+2026-11-14 15:56:32,192 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-14 23:47:03,432 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-14 23:47:03,433 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-14 23:47:03,433 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-14 23:47:03,433 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-14 23:47:04,003 | INFO | pydbzengine.jvm | JVM started.
+2026-11-14 23:47:04,004 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-15 08:50:48,978 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-15 08:50:48,979 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-15 08:50:48,979 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-15 08:50:48,979 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-15 08:50:49,493 | INFO | pydbzengine.jvm | JVM started.
+2026-11-15 08:50:49,493 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 19:53:38,690 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 19:53:38,691 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 19:53:38,691 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 19:53:38,691 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 19:53:39,230 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 19:53:39,231 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 19:53:39,235 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<to_thread() done, defined at /Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/asyncio/threads.py:12> exception=TypeError("'coroutine' object is not callable")>
+Traceback (most recent call last):
+  File "/Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'coroutine' object is not callable
+2026-11-16 19:54:04,369 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 19:54:04,369 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 19:54:04,369 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 19:54:04,370 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 19:54:04,647 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 19:54:04,648 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 19:54:07,710 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 19:54:07,710 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 19:54:07,710 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 19:54:07,711 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 19:54:07,922 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 19:54:07,922 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 19:54:07,925 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-4' coro=<to_thread() done, defined at /Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/asyncio/threads.py:12> exception=TypeError("'coroutine' object is not callable")>
+Traceback (most recent call last):
+  File "/Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahul/.local/share/uv/python/cpython-3.12.7-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'coroutine' object is not callable
+2026-11-16 19:54:25,378 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 19:54:25,378 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 19:54:25,379 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 19:54:25,379 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 19:54:25,615 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 19:54:25,615 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 20:05:24,271 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 20:05:24,271 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 20:05:24,272 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 20:05:24,272 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 20:05:24,614 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 20:05:24,614 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
+2026-11-16 20:31:13,824 | INFO | db_pool | Database connection pool initialized connection number 0
+2026-11-16 20:31:13,824 | INFO | db_pool | Database connection pool initialized connection number 1
+2026-11-16 20:31:13,824 | INFO | db_pool | Database connection pool initialized connection number 2
+2026-11-16 20:31:13,824 | INFO | db_pool | Database connection pool initialized connection number 3
+2026-11-16 20:31:14,209 | INFO | pydbzengine.jvm | JVM started.
+2026-11-16 20:31:14,209 | INFO | debezium_cdc_engine | JVM started at /Users/rahul/Documents/coding_projects/supply_chain_ai/scm_impact_tracer/impact_tracer/logs
