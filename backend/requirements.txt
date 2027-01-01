@@ -1,0 +1,10 @@
+aiokafka
+langchain-core
+deepagents
+langgraph
+langgraph-checkpoint-postgres
+langchain-openrouter
+psycopg[binary]
+langchain-nvidia-ai-endpoints
+langsmith
+langchain-ollama

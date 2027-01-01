@@ -1,0 +1,108 @@
+name: impact_tracer
+
+
+x-flink-properties: &flink-properties |
+  jobmanager.rpc.address: flink-jobmanager
+  jobmanager.memory.process.size: 1600m
+  taskmanager.memory.process.size: 2048m
+
+  taskmanager.numberOfTaskSlots: 2
+  parallelism.default: 1
+
+  python.executable: /opt/pyflink/bin/python
+  python.client.executable: /opt/pyflink/bin/python
+
+  state.backend.type: hashmap
+
+  execution.checkpointing.interval: 60s
+  execution.checkpointing.mode: EXACTLY_ONCE
+  execution.checkpointing.storage: filesystem
+  execution.checkpointing.dir: file:///opt/flink/state/checkpoints
+  execution.checkpointing.savepoint-dir: file:///opt/flink/state/savepoints
+  execution.checkpointing.timeout: 60s
+  execution.checkpointing.min-pause: 5s
+  execution.checkpointing.max-concurrent-checkpoints: 1
+  execution.checkpointing.externalized-checkpoint-retention: RETAIN_ON_CANCELLATION
+
+  restart-strategy.type: exponential-delay
+  restart-strategy.exponential-delay.initial-backoff: 1s
+  restart-strategy.exponential-delay.max-backoff: 30s
+
+x-flink: &flink
+  image: impact_tracer:flink   # one image name for the project; the tag names the service
+  # Both Flink services build it (the second is a cache hit); a service with only
+  # `image:` would try to pull it from Docker Hub, where it doesn't exist
+  build:
+    context: ./flink           # flink/Dockerfile
+  restart: unless-stopped
+  env_file:
+    - ./flink/.env
+  volumes:
+    - flink-state:/opt/flink/state
+
+
+services:
+
+  # ---- Flink: Postgres CDC -> order SLA tracking (flink/) ----
+
+  flink-jobmanager:
+    <<: *flink
+    # no `command:` here, so the image's CMD runs start-job.sh, which starts src/main.py
+    ports:
+      - "127.0.0.1:8081:8081"   # Flink UI
+    environment:
+      FLINK_PROPERTIES: *flink-properties
+      # false = start without restoring a checkpoint (see flink/start-job.sh)
+      FLINK_RESTORE: ${FLINK_RESTORE:-true}
+
+  flink-taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on:
+      - flink-jobmanager
+      - broker            # the Kafka sinks run on the TaskManager
+    environment:
+      # Write stdout (stream.print output) to the .out file so the UI's Stdout tab works.
+      # Set as an env var: via FLINK_PROPERTIES the value gets quoted and Flink ignores it.
+      STD_REDIRECT_TO_FILE: "true"
+      FLINK_PROPERTIES: *flink-properties
+
+  # ---- Kafka ----
+
+  broker:
+    image: apache/kafka:4.3.1   # pinned: `latest` can change the broker version on any pull
+    container_name: broker
+    ports:
+      - "127.0.0.1:9094:9094"   # Kafka from your Mac: localhost:9094
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    environment:
+      # topics, messages and consumer positions; on the volume, so they survive
+      # the container being recreated (the default is /tmp inside the container)
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      # PLAINTEXT: other containers, at broker:9092 / HOST: your Mac, at localhost:9094
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker:9092,HOST://localhost:9094
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+
+
+
+volumes:
+  flink-state:   # Flink checkpoints: order state, timers, CDC position
+  kafka-data:    # Kafka topics, messages and consumer group positions
+
+
+networks:
+  default:
+    enable_ipv6: true
+
