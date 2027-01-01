@@ -2,7 +2,7 @@ import logging
 from logging.handlers import QueueHandler, QueueListener, RotatingFileHandler
 from queue import Queue
 
-from backend.config.settings import settings
+from backend.settings import settings
 
 
 def setup_logging():

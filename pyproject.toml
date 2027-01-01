@@ -1,22 +1,48 @@
 [project]
 name = "impact-tracer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Event-driven WMS impact analysis and root cause investigation"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
+
 dependencies = [
+    "aiokafka>=0.15.0",
+    "apache-flink==2.3.0",
+    "asyncpg>=0.32.0",
+    "deepagents>=0.7.58",
     "dotenv>=0.9.9",
-    "fastapi>=0.162.5",
+    "fastapi>=0.165.0",
+    "greenlet>=3.5.6",
     "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "langchain>=1.5.2",
+    "langchain-core>=1.8.4",
+    "langchain-nvidia-ai-endpoints>=1.5.0",
+    "langchain-ollama>=1.2.0",
+    "langchain-openai>=1.8.5",
+    "langchain-openrouter>=0.3.1",
+    "langchain-typesafe>=0.1.0",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-postgres>=3.3.1",
+    "langsmith>=0.18.4",
+    "ollama>=0.6.3",
+    "pandas>=2.2,<2.3",
+    "psycopg[binary]>=3.3.11",
+    "py4j>=0.10.9.7",
     "pydantic-settings>=2.16.3",
-    "pydbzengine>=3.6.3.0",
-    "pyspark==4.2.0",
+    "pydbzengine>=3.7.1.0",
+    "pyflink>=1.0",
     "pytest>=9.2.0",
+    "sqlalchemy>=2.1.9",
+    "streamlit>=1.68.0",
     "uvicorn>=0.54.0",
 ]
-[tool.setuptools.packages.find]
-include = ["backend*", "frontend*"]
 
-[build-system]
-requires = ["setuptools>=61.0.0"]
-build-backend = "setuptools.build_meta"
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux'",
+]
+
+[tool.uv.extra-build-dependencies]
+apache-beam = ["setuptools<82"]
