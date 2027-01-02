@@ -92,9 +92,11 @@ class AgentSchedule(BaseModel, extra="allow"):
 class HumanDecision(BaseModel, extra="allow"):
     type: str = HUMAN_DECISION
     thread_id: str
+    request_id: str     # the approval request this answers
     decisions: list[dict[str, Any]]
 
 class ApprovalRequired(BaseModel, extra="allow"):
     type: str = APPROVAL_REQUIRED
     thread_id: str
+    request_id: str
     action_requests: list[dict[str, Any]]
