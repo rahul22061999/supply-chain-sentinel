@@ -10,7 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 from datetime import datetime, timedelta, timezone
-from typing import Literal
+from typing import Literal, Any
 from uuid import uuid4
 
 from langchain.tools import ToolRuntime, tool
@@ -36,6 +36,12 @@ async def _publish_later(bus: InMemoryEventBus, event: dict, delay: float) -> No
     await asyncio.sleep(delay)
     await bus.publish(GOAL_WAKEUP, event)
 
+def cancel_scheduled_goal(thread_id: str) -> int:
+    """Cancel the pending wake-ups of one thread and return how many there were."""
+    tasks = [task for task in _wakeups if task.get_name() == thread_id]
+    for task in tasks:
+        task.cancel()
+    return len(tasks)
 
 def make_tools(bus: InMemoryEventBus) -> list:
     @tool
@@ -73,20 +79,22 @@ def make_tools(bus: InMemoryEventBus) -> list:
             "retry_count": retry_count,
             "comments": [comments] if isinstance(comments, str) else comments or [],
         }
-        task = asyncio.create_task(_publish_later(bus, event, delay))
+        task = asyncio.create_task(_publish_later(bus, event, delay), name=thread_id)
         _wakeups.add(task)
         task.add_done_callback(_wakeups.discard)
         return f"Goal {event['goal_id']} scheduled for {event['wakeup_at']}"
+
 
     @tool
     async def resolve_exception(runtime: ToolRuntime, status: Literal["RESOLVED", "CANCELLED"] = "RESOLVED") -> str:
         """Close this thread's exception in sla_exceptions. A person approves this first."""
         async with get_async_db() as db:
             result = await db.execute(
-                text("update sla_exceptions set status = :status, resolved_at = now() where event_id = :id"),
+                text("update sla_exceptions set status = :status, resolved_at = now() "
+                     "where event_id = :id and status = 'PENDING'"),
                 {"status": status, "id": _thread_id(runtime)},
             )
             await db.commit()
-        return f"Exception {status.lower()}" if result.rowcount else "No exception found for this thread"
+        return f"Exception {status.lower()}" if result.rowcount else "No open exception found for this thread"
 
     return [run_sql, schedule_goal, resolve_exception]

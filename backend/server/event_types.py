@@ -1,8 +1,8 @@
 
 PICKING_SLA = "picking.sla.exception"
 SHIPPING_SLA = "shipping.sla.exception"
-PICKING_COMPLETED = "picking.sla.completed"     # picked, after missing its deadline
-SHIPPING_COMPLETED = "shipping.sla.completed"   # shipped, after missing its deadline
+PICKING_COMPLETED = "picking.sla.completed"
+SHIPPING_COMPLETED = "shipping.sla.completed"
 GOAL_WAKEUP = "agent.schedule.goal"
 HUMAN_DECISION = "agent.human.decision"
 APPROVAL_REQUIRED = "agent.approval.required"

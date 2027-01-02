@@ -29,12 +29,33 @@ _async_engine = _create_async_engine(
     pool_size=10,
     max_overflow=5,
     pool_timeout=5,
-    pool_pre_ping=True,
+    pool_recycle=300,
     connect_args={
         "server_settings": {
             "search_path": settings.postgres.schema_name
         }
     }
+)
+
+_read_engine = _create_async_engine(
+    _DATABASE_URL,
+    pool_size=10,
+    max_overflow=5,
+    pool_timeout=5,
+    pool_recycle=300,
+    connect_args={
+        "server_settings": {
+            "search_path": settings.postgres.schema_name
+        }
+    }
+)
+
+ReadAsyncSessionLocal = async_sessionmaker(
+    bind=_read_engine.execution_options(isolation_level="AUTOCOMMIT"),
+    class_=AsyncSession,
+    autocommit=False,
+    autoflush=False,
+    expire_on_commit=False,
 )
 
 AsyncSessionLocal = async_sessionmaker(
@@ -64,3 +85,15 @@ async def get_async_db_context(db: AsyncSession | None = None):
     else:
         async with get_async_db() as session:
             yield session
+
+
+@asynccontextmanager
+async def get_read_async_db_context():
+    """read locally within the application"""
+    async with ReadAsyncSessionLocal() as db:
+        yield db
+
+async def get_read_async_db():
+    """Async context manager for use in FAST API dependency injection."""
+    async with ReadAsyncSessionLocal() as db:
+        yield db
